@@ -29,12 +29,12 @@ body{background:#030b14}
 .tron-hud{position:absolute;inset:48px 16px 45px;pointer-events:none}
 .hud-readout{position:absolute;top:0;left:4px;display:flex;align-items:center;gap:7px;color:#9bfaf4;font:700 7px var(--font);letter-spacing:.12em}
 .hud-readout b{padding:4px 6px;border:1px solid rgba(84,255,240,.35);color:#54fff0;font-size:6px}
-.hud-dot,.camera-status i{width:5px;height:5px;border-radius:50%;background:#54fff0;box-shadow:0 0 9px #54fff0}
-.camera-module{position:absolute;right:2%;top:12%;width:35%;min-width:130px;padding:7px 8px 8px;border:1px solid rgba(84,255,240,.38);background:rgba(3,17,28,.78);box-shadow:0 0 24px rgba(0,217,255,.12)}
-.camera-label,.camera-status{display:block;color:rgba(156,244,240,.6);font:700 6px var(--font);letter-spacing:.1em}
-.camera-module svg{display:block;width:100%;margin:3px 0}
-.camera-status{display:flex;align-items:center;gap:5px;color:#54fff0}
-.camera-status i{display:inline-block}
+
+
+
+
+
+
 .hud-chip{position:absolute;left:1%;bottom:5%;display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-left:2px solid #54fff0;background:rgba(3,20,31,.78);box-shadow:0 0 18px rgba(0,217,255,.1)}
 .hud-chip span,.hud-chip small{color:rgba(163,238,239,.56);font:700 6px var(--font);letter-spacing:.12em}
 .hud-chip b{color:#54fff0;font:600 15px var(--display);text-shadow:0 0 12px rgba(84,255,240,.5)}
@@ -68,9 +68,9 @@ body{background:#030b14}
 .contact-items a:hover{color:#007d86}
 .site-footer{background:#020912}
 @keyframes hudPulse{0%,100%{opacity:.65}50%{opacity:1}}
-.hud-readout,.camera-status{animation:hudPulse 2.8s ease-in-out infinite}
-@media(max-width:760px){.hero{padding-top:55px}.hero-visual{margin-top:2px}.tron-hud{inset:43px 10px 38px}.camera-module{right:0;top:10%;width:36%;min-width:112px}.hud-readout{font-size:6px}.hud-chip{bottom:3%;padding:7px 9px}.hud-chip b{font-size:12px}.hero-code{display:none}.circuit-field{opacity:.25}}
-@media(prefers-reduced-motion:reduce){.hud-readout,.camera-status{animation:none}}
+.hud-readout,
+@media(max-width:760px){.hero{padding-top:55px}.hero-visual{margin-top:2px}.tron-hud{inset:43px 10px 38px}.hud-readout{font-size:6px}.hud-chip{bottom:3%;padding:7px 9px}.hud-chip b{font-size:12px}.hero-code{display:none}.circuit-field{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.hud-readout,}
 
 .reveal-pending{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
 .reveal-pending.is-visible{opacity:1;transform:translateY(0)}
