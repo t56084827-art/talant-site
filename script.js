@@ -4,37 +4,34 @@
   const form = document.querySelector('#request-form');
   const status = document.querySelector('#form-status');
   const year = document.querySelector('#current-year');
-  const requestIntent = form?.querySelector('[name="request_intent"]');
+  const intentField = form?.querySelector('[name="request_intent"]');
 
   if (year) year.textContent = String(new Date().getFullYear());
 
   document.querySelectorAll('[data-request-intent]').forEach((link) => {
     link.addEventListener('click', () => {
-      if (requestIntent) requestIntent.value = link.dataset.requestIntent || 'Расчёт';
+      if (intentField) intentField.value = link.dataset.requestIntent || 'Первичное обращение';
     });
   });
 
   if (menuButton && nav) {
+    const closeMenu = () => {
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Открыть меню');
+      nav.classList.remove('is-open');
+    };
+
     menuButton.addEventListener('click', () => {
-      const open = menuButton.getAttribute('aria-expanded') === 'true';
-      menuButton.setAttribute('aria-expanded', String(!open));
-      menuButton.setAttribute('aria-label', open ? 'Открыть меню' : 'Закрыть меню');
-      nav.classList.toggle('is-open', !open);
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Открыть меню' : 'Закрыть меню');
+      nav.classList.toggle('is-open', !isOpen);
     });
 
-    nav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Открыть меню');
-        nav.classList.remove('is-open');
-      });
-    });
-
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Открыть меню');
-        nav.classList.remove('is-open');
+        closeMenu();
         menuButton.focus();
       }
     });
@@ -46,24 +43,24 @@
       if (!form.reportValidity()) return;
 
       const lead = Object.fromEntries(new FormData(form).entries());
-      document.dispatchEvent(new CustomEvent('talant:lead-submit', { detail: lead }));
       const message = [
-        'Здравствуйте! Хочу получить расчёт от BusinessKingdom.',
+        'Здравствуйте! Обращаюсь в TALANT по инженерному проекту.',
         `Имя: ${lead.name}`,
-        `Телефон / WhatsApp: ${lead.phone}`,
-        `Что требуется: ${lead.scope}`,
+        `Телефон: ${lead.phone}`,
+        `Направление: ${lead.scope}`,
         `Описание задачи: ${lead.message}`,
         lead.request_intent ? `Тема обращения: ${lead.request_intent}` : ''
-      ].filter(Boolean).join('\n');
-      const whatsappUrl = `https://wa.me/77084402007?text=${encodeURIComponent(message)}`;
-      const whatsappWindow = window.open(whatsappUrl, '_blank');
+      ].filter(Boolean).join('\\n');
 
-      if (whatsappWindow) {
-        whatsappWindow.opener = null;
-        status.textContent = 'WhatsApp открылся с заполненным сообщением. Проверьте его и нажмите «Отправить».';
+      const url = `https://wa.me/77084402007?text=${encodeURIComponent(message)}`;
+      const opened = window.open(url, '_blank');
+
+      if (opened) {
+        opened.opener = null;
+        status.textContent = 'Открылось подготовленное сообщение. Проверьте данные и нажмите «Отправить» в WhatsApp.';
       } else {
         const link = document.createElement('a');
-        link.href = whatsappUrl;
+        link.href = url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.textContent = 'Открыть подготовленное сообщение в WhatsApp';
