@@ -50,12 +50,13 @@
         `Направление: ${lead.scope}`,
         `Описание задачи: ${lead.message}`,
         lead.request_intent ? `Тема обращения: ${lead.request_intent}` : ''
-      ].filter(Boolean).join('\n');
+      ].filter(Boolean).join('\\n');
 
       const url = `https://wa.me/77084402007?text=${encodeURIComponent(message)}`;
-      const opened = window.open(url, '_blank', 'noopener,noreferrer');
+      const opened = window.open(url, '_blank');
 
       if (opened) {
+        opened.opener = null;
         status.textContent = 'Открылось подготовленное сообщение. Проверьте данные и нажмите «Отправить» в WhatsApp.';
       } else {
         const link = document.createElement('a');
