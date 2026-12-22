@@ -8,6 +8,21 @@
 
   if (year) year.textContent = String(new Date().getFullYear());
 
+  // Subtle interface reveal; content remains visible when motion is reduced or JS is unavailable.
+  const revealItems = document.querySelectorAll('.service-card, .process-grid article, .solution-list article');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    revealItems.forEach((item) => item.classList.add('reveal-pending'));
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item) => revealObserver.observe(item));
+  }
+
   document.querySelectorAll('[data-request-intent]').forEach((link) => {
     link.addEventListener('click', () => {
       if (intentField) intentField.value = link.dataset.requestIntent || 'Первичное обращение';
