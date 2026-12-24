@@ -386,3 +386,36 @@ body{background:#030b14}
 @media(prefers-reduced-motion:reduce){
   .services .service-card{transition:none}
 }
+
+
+/* READABILITY UPDATE — larger descriptive typography */
+body{font-size:16px}
+.hero-lead{font-size:17px;line-height:1.8}
+.section-intro{font-size:16px;line-height:1.8}
+.services .service-card p:not(.service-visual-caption){font-size:14px;line-height:1.8;min-height:0}
+.solution-list p{font-size:15px;line-height:1.8;color:rgba(255,255,255,.72)}
+.process-grid p{font-size:14px;line-height:1.8}
+.about-copy p{font-size:15px;line-height:1.85}
+.about-copy .about-lead{font-size:18px;line-height:1.7}
+.request-copy>p:not(.eyebrow){font-size:15px;line-height:1.85}
+.form-row label{font-size:13px}
+.form-row input,.form-row select,.form-row textarea{font-size:15px}
+.form-note{font-size:12px;line-height:1.7}
+.form-status{font-size:13px;line-height:1.7}
+.request-direct span{font-size:12px}
+.request-direct a{font-size:15px}
+.contact-items small{font-size:12px}
+.contact-items strong{font-size:16px}
+.footer-main>p{font-size:13px;line-height:1.8}
+.footer-bottom{font-size:11px}
+@media(max-width:760px){
+  .hero-lead{font-size:15px;line-height:1.8}
+  .section-intro{font-size:15px;line-height:1.8}
+  .services .service-card p:not(.service-visual-caption){font-size:14px;line-height:1.8}
+  .solution-list p{font-size:14px;line-height:1.8}
+  .process-grid p{font-size:14px;line-height:1.8}
+  .about-copy p{font-size:14px;line-height:1.8}
+  .request-copy>p:not(.eyebrow){font-size:14px}
+  .contact-items strong{font-size:14px}
+  .footer-main>p{font-size:12px}
+}
