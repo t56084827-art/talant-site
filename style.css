@@ -170,3 +170,29 @@ body{background:#030b14}
 }
 
 /* Camera illustration removed: keep the infrastructure network as the hero visual. */
+
+
+/* TRUST-FIRST CONTENT UPDATE */
+.hero{padding-top:64px}
+.hero h1{max-width:760px}
+.hero-visual .tron-hud{display:none}
+.hero-visual .visual-top,.hero-visual .visual-bottom{letter-spacing:.12em}
+.portfolio-section{background:linear-gradient(180deg,#e8f0f1,#dce8ea)}
+.portfolio-notice{display:grid;grid-template-columns:100px 1fr;gap:24px;align-items:start;padding:28px;border:1px solid rgba(0,115,133,.22);background:rgba(255,255,255,.62)}
+.portfolio-mark{color:#168e86;font:700 18px var(--display);letter-spacing:.06em}
+.portfolio-notice h3{margin:0 0 10px;font:600 19px var(--display);letter-spacing:-.03em}
+.portfolio-notice p{max-width:800px;margin:0;color:#64747c;font-size:12px;line-height:1.8}
+.about-qualification{padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:10px!important;color:rgba(255,255,255,.42)!important}
+.hero-actions .button-outline{border-color:rgba(84,255,240,.48);color:#54fff0}
+.hero-actions .button-outline:hover{background:rgba(84,255,240,.08);border-color:#54fff0}
+@media(max-width:760px){
+ .portfolio-notice{grid-template-columns:1fr;gap:10px;padding:20px}
+ .portfolio-notice h3{font-size:17px}
+ .portfolio-notice p{font-size:11px}
+}
+
+/* Clear labels for service equipment illustrations */
+.service-visual{height:150px;margin:18px 0 0;overflow:hidden;border:1px solid rgba(0,174,184,.22);background:#07131e}
+.service-visual svg{display:block;width:100%;height:100%;object-fit:cover}
+.service-visual-caption{min-height:30px;margin:8px 0 12px!important;color:#167b89!important;font-size:10px!important;font-weight:800;line-height:1.45!important;letter-spacing:.025em}
+@media(max-width:760px){.service-visual{height:132px}.service-visual-caption{font-size:9px!important}}
