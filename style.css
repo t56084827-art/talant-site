@@ -196,3 +196,60 @@ body{background:#030b14}
 .service-visual svg{display:block;width:100%;height:100%;object-fit:cover}
 .service-visual-caption{min-height:30px;margin:8px 0 12px!important;color:#167b89!important;font-size:10px!important;font-weight:800;line-height:1.45!important;letter-spacing:.025em}
 @media(max-width:760px){.service-visual{height:132px}.service-visual-caption{font-size:9px!important}}
+
+
+/* SERVICE IMAGE PRESENTATION — unified equipment gallery */
+.service-card .service-visual{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:176px;
+  margin:16px 0 0;
+  padding:10px;
+  overflow:hidden;
+  aspect-ratio:16 / 9;
+  border:1px solid rgba(0,174,184,.28);
+  border-radius:3px;
+  background:linear-gradient(145deg,#f8fbfc 0%,#e8f0f2 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 8px 22px rgba(0,37,55,.07);
+}
+.service-card .service-visual:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-top:2px solid rgba(0,174,184,.75);
+  background:linear-gradient(115deg,rgba(84,255,240,.06),transparent 38%,rgba(91,157,255,.05));
+}
+.service-card .service-visual img{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  background:transparent;
+  transition:transform .35s ease;
+}
+.service-card:hover .service-visual img{transform:scale(1.035)}
+.service-card .service-visual-caption{
+  min-height:32px;
+  margin:8px 0 12px!important;
+  color:#167b89!important;
+  font-size:9px!important;
+  font-weight:800;
+  line-height:1.5!important;
+  letter-spacing:.035em;
+  text-transform:uppercase;
+}
+@media(max-width:760px){
+  .service-card .service-visual{height:158px;padding:8px}
+}
+@media(max-width:480px){
+  .service-card .service-visual{height:190px}
+}
+@media(prefers-reduced-motion:reduce){
+  .service-card .service-visual img{transition:none}
+}
